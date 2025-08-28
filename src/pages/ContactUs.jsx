@@ -29,18 +29,9 @@ const faqs = [
     question: 'Can I integrate your AI tools with my existing software?',
     answer: 'Yes, our solutions are designed for easy integration with popular platforms and custom systems via APIs.'
   },
-  {
-    question: 'Do you offer a free trial or demo?',
-    answer: 'We offer demos and limited free trials for most of our AI tools. Contact us to schedule a personalized demo.'
-  },
-  {
-    question: 'How do I get started?',
-    answer: 'Simply fill out the contact form above or reach out to our team. We\'ll guide you through the next steps.'
-  },
-  {
-    question: 'What is your pricing structure?',
-    answer: 'Our pricing varies based on your specific needs and requirements. Contact our sales team for a customized quote tailored to your business.'
-  },
+  
+  
+  
 ];
 
 const Contact = () => {
@@ -118,13 +109,9 @@ const Contact = () => {
       {/* Background Section with Gradient */}
       <section className="w-full" style={{background: '#000000'}}>
         {/* Modern Contact Form Section */}
-        <section ref={formRef} className="w-full flex flex-col md:flex-row shadow-xl overflow-hidden" style={{background: '#000000'}}>
-          {/* Left Column - Image */}
-          <div className={`md:w-1/2 w-full flex items-start justify-center p-0 pt-8 md:pt-12 ${theme === 'dark' ? 'bg-transparent' : 'bg-white'}`}>
-            <img src={formImg} loading="lazy" alt="Contact Visual" className="object-cover w-full rounded-none md:rounded-r-2xl" style={{maxHeight: '700px'}} />
-          </div>
-          {/* Right Column - Form */}
-          <div className={`md:w-1/2 w-full flex flex-col justify-start p-8 md:p-12 ${theme === 'dark' ? '' : 'bg-white'}`}>
+        <section ref={formRef} className="w-full flex flex-col shadow-xl overflow-hidden" style={{background: '#000000'}}>
+          {/* Contact Form Only - Full Width */}
+          <div className={`w-full flex flex-col justify-start p-8 md:p-12 ${theme === 'dark' ? '' : 'bg-white'}`}>
             <h2 className={`text-3xl font-bold mb-2 text-center ${theme === 'dark' ? 'text-white' : 'text-black'}`}>
               <span className={theme === 'dark' ? 'text-white' : 'text-black'}>General </span>
               <span className="text-[#04D9FF]">Inquiries</span>
@@ -199,10 +186,14 @@ const Contact = () => {
       {/* FAQ Section: always use #04D9FF as background in both themes */}
       <section className="w-full py-20" style={{background: '#04D9FF'}}>
         <h2 className={`text-4xl md:text-5xl font-extrabold text-center mb-12 ${theme === 'dark' ? 'text-white' : 'text-black'}`}>Frequently Asked Questions</h2>
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 px-4">
-          {/* Left Column: FAQ Items */}
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 px-4 items-center">
+          {/* Left: Image (visible on md+) */}
+          <div className="hidden md:flex md:w-1/2 w-full items-center justify-center">
+            <img src={formImg} alt="FAQ Visual" className="object-cover w-full max-w-md rounded-2xl shadow-xl" style={{maxHeight: '520px', minHeight: '400px', height: '100%'}} />
+          </div>
+          {/* Right: FAQ Items (all 6) */}
           <div className="md:w-1/2 w-full flex flex-col gap-4">
-            {faqs.slice(0, 3).map((faq, idx) => (
+            {faqs.slice(0, 6).map((faq, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
@@ -224,38 +215,7 @@ const Contact = () => {
                   </div>
                 </button>
                 <div className={`overflow-hidden transition-all duration-500 ease-in-out ${openIndex === idx ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`} style={{transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)'}}>
-                  <div className={`mt-4 pt-4 border-t transform transition-transform duration-500 ${theme === 'dark' ? 'border-gray-600' : 'border-gray-200'}`}>
-                    <p className={`text-sm leading-relaxed ${theme === 'dark' ? 'text-white' : 'text-black'}`}>{faq.answer}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-          {/* Right Column: FAQ Items */}
-          <div className="md:w-1/2 w-full flex flex-col gap-4">
-            {faqs.slice(3, 6).map((faq, idx) => (
-              <motion.div
-                key={idx + 3}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: (idx + 3) * 0.1 }}
-                className={`rounded-lg shadow-md p-6 transform transition-all duration-300 hover:scale-105 hover:shadow-lg ${theme === 'dark' ? 'bg-black' : 'bg-white'}`}
-              >
-                <button
-                  className="w-full flex justify-between items-center text-left focus:outline-none transform transition-transform duration-200 hover:scale-[1.02]"
-                  onClick={() => setOpenIndex(openIndex === idx + 3 ? null : idx + 3)}
-                >
-                  <h3 className={`font-bold text-lg ${theme === 'dark' ? 'text-white' : 'text-black'}`}>{faq.question}</h3>
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transform transition-all duration-200 hover:scale-110" style={{background: '#04D9FF'}}>
-                    {openIndex === idx + 3 ? (
-                      <span className="text-white font-bold text-lg transform transition-transform duration-200">-</span>
-                    ) : (
-                      <span className="text-white font-bold text-lg transform transition-transform duration-200">+</span>
-                    )}
-                  </div>
-                </button>
-                <div className={`overflow-hidden transition-all duration-500 ease-in-out ${openIndex === idx + 3 ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`} style={{transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)'}}>
-                  <div className={`mt-4 pt-4 border-t transform transition-transform duration-500 ${theme === 'dark' ? 'border-gray-600' : 'border-gray-200'}`}>
+                  <div className={`mt-4 pt-4 border-t transform transition-transform duration-500 ${theme === 'dark' ? 'border-gray-600' : 'border-gray-200'}`}> 
                     <p className={`text-sm leading-relaxed ${theme === 'dark' ? 'text-white' : 'text-black'}`}>{faq.answer}</p>
                   </div>
                 </div>

@@ -94,42 +94,24 @@ const HowItWorksSection = ({ theme }) => {
     "Go Live & Scale"
   ];
   return (
-    <section className={`py-20 px-4 ${theme === "dark" ? "bg-[#0a0a0a]" : "bg-gray-100"}`}>
+    <section className={`py-20 px-4 ${theme === "dark" ? "bg-[#0a0a0a]" : "bg-gray-100"}`}> 
       <div className="max-w-6xl mx-auto">
         {/* Centered Heading */}
         <div className="text-center mb-12">
           <div className="text-[#19e6f7] text-lg font-semibold mb-2">How it Works</div>
           <h2 className={`text-4xl md:text-5xl font-extrabold mb-8 text-center ${theme === "dark" ? "text-white" : "text-black"}`}>Step-by-Step: Automation Process</h2>
         </div>
-        
-        {/* Content and Image Container */}
-        <div className="flex flex-col md:flex-row items-stretch gap-12">
-          {/* Left: Steps */}
-          <div className="flex-1 flex flex-col justify-center items-start md:pr-12">
-            <ol className="space-y-6 mb-8 pb-4">
-              {steps.map((step, idx) => (
-                <li key={idx} className="flex items-start gap-4 group cursor-pointer transition-all duration-300 hover:scale-105">
-                  <span className={`w-10 h-10 flex items-center justify-center rounded-full border-2 font-bold text-lg transition-all duration-300 group-hover:scale-110 ${theme === "dark" ? "bg-[#1a1a1a] text-white border-[#19e6f7]/40" : "bg-black text-white border-black"}`}>{idx+1}</span>
-                  <div className="flex flex-col">
-                    <span className={`text-lg font-semibold transition-all duration-300 group-hover:text-[#19e6f7] ${theme === "dark" ? "text-white/90" : "text-black"}`}>{step}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <button 
-              onClick={() => {
-                const pricingSection = document.getElementById('pricing-section');
-                pricingSection.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className={`mt-2 px-7 py-3 rounded-lg font-semibold text-lg shadow transition-all duration-300 cursor-pointer ${theme === "dark" ? "bg-gradient-to-r from-[#19e6f7] to-[#179b8e] text-white" : "bg-black text-white"}`}>Get Started with Automation</button>
-          </div>
-          {/* Right: Image */}
-          <div className="flex-1 flex items-stretch justify-center">
-            <div className="relative w-full max-w-6xl bg-[#1a1a1a] rounded-2xl flex items-center justify-center" style={{boxShadow:'0 0 0 2px #19e6f7/20'}}>
-              <img src={howItWorksImg} loading="lazy" alt="How it works" className="w-full h-full object-cover rounded-xl" />
+        {/* Steps Row */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
+          {steps.map((step, idx) => (
+            <div key={idx} className="flex flex-col items-center flex-1 min-w-[120px]">
+              <div className={`w-14 h-14 flex items-center justify-center rounded-full border-4 font-bold text-2xl mb-4 transition-all duration-300 ${theme === "dark" ? "bg-[#1a1a1a] text-white border-[#19e6f7]" : "bg-black text-white border-[#19e6f7]"}`}>{idx+1}</div>
+              <div className={`text-base md:text-lg font-semibold text-center ${theme === "dark" ? "text-white/90" : "text-black"}`}>{step}</div>
             </div>
-          </div>
+          ))}
         </div>
+        {/* Image and Button */}
+        
       </div>
     </section>
   );

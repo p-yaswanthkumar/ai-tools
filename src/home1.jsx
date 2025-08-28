@@ -2,15 +2,33 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import homeHero from './assets/homehero2.png';
 import homeHeroVideo from './assets/homepagehero.mp4';
-import ctaHome from './assets/ctahome.jpeg';
+import ctaHome from './assets/robot.jpg';
 import { useScrollToTop } from './hooks/useScrollToTop';
 import { useTheme } from './context/ThemeContext';
+import robot from './assets/robot.png';
+import img1 from './assets/1.jpeg';
+import img2 from './assets/2.jpeg';
+import img3 from './assets/3.jpeg';
+import img4 from './assets/4.webp';
+import img5 from './assets/5.jpeg';
+import img6 from './assets/6.png';
+import img7 from './assets/7.webp';
+import img8 from './assets/8.webp';
+import img9 from './assets/9.webp';
+import img10 from './assets/10.jpg';
 
 export default function HomePage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const autoPlayRef = useRef(null);
   const navigate = useNavigate();
+  const scrollRef = useRef(null);
+
+  // Array of imported images
+ const logos = [
+  img1, img2, img3, img4, img5,
+  img6, img7, img8, img9, img10,
+];
   
   // Scroll to top when component mounts
   useScrollToTop();
@@ -106,7 +124,7 @@ export default function HomePage() {
 
   return (
     <>
-      <section className={`w-full min-h-[545px] flex items-center px-4 pt-16 md:pt-20 overflow-hidden relative ${theme === 'dark' ? '' : 'bg-gray-100'}`}>
+      <section className={`w-full h-screen flex items-center px-4 pt-16 md:pt-20 overflow-hidden relative ${theme === 'dark' ? '' : 'bg-gray-100'}`}>
         {/* Background Video */}
         <div className="absolute inset-0 w-full h-full z-0">
         <video
@@ -144,143 +162,226 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className={`w-full py-16 px-4 flex flex-col md:flex-row items-center justify-center gap-4 mx-auto ${theme === 'dark' ? 'bg-[#111211]' : 'bg-white'}`}>
-         {/* Left: Text Content */}
-         <div className="flex-1 max-w-lg pl-4 md:pl-8">
-           <div className="text-[#27bdb5] text-sm font-semibold mb-2 tracking-wider">WHO WE ARE</div>
-          <h2 className={`text-3xl md:text-4xl font-extrabold mb-4 ${theme === 'dark' ? 'text-white' : 'text-black'}`}>
-             Your Trusted <span className="text-[#1de9b6]">AI</span> Innovation Partner
-           </h2>
-          <p className={`${theme === 'dark' ? 'text-white' : 'text-black'} text-base md:text-lg mb-6`}>
-            <div className="text-justify">
-            We are a passionate team dedicated to making artificial intelligence accessible and practical for everyone. Our platform curates, reviews, and showcases the best AI tools for productivity, automation, analytics, and creativity. Whether you're a business, developer, or enthusiast, we help you discover and leverage the right AI solutions to transform your workflow and unlock new possibilities.
-            </div>
-          </p>
-          <button 
-            onClick={() => handleNavigation('/about-us')}
-            className="bg-[#27bdb5] hover:bg-[#12716c] text-white font-bold rounded-full px-6 py-2 text-base shadow transition-colors border-none outline-none"
-          >
-            Know More
-          </button>
-         </div>
-         {/* Right: Service Cards */}
-         <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-lg items-stretch h-full">
-          {[0,1,2,3].map((i) => (
-            <div
-              key={i}
-              className="wipe-card rounded-lg p-6 flex flex-col items-start shadow-lg h-full min-h-[180px] flex-1"
-              style={{ background: 'linear-gradient(135deg, #0a2342, #1de9b6)', animationDelay: `${0.2 + i*0.2}s` }}
-            >
-              <div className="text-white font-bold text-lg mb-1">{[
-                'Expert Team',
-                'Trusted by Industry Leaders',
-                'Community Driven',
-                'Innovation & Integrity',
-              ][i]}</div>
-              <div className="text-white text-sm">
-                {[
-                  'A diverse group of AI enthusiasts, engineers, and innovators committed to driving progress in artificial intelligence.',
-                  'Our platform is relied upon by top companies and professionals to discover, evaluate, and implement cutting-edge AI solutions.',
-                  'We foster a collaborative environment where users can share, review, and discover the best AI tools together.',
-                  'We value creativity, transparency, and ethical AI development in everything we do.',
-                ][i]}
-           </div>
-           </div>
-          ))}
-         </div>
-       </section>
 
-             <section className="w-full py-20 px-4 flex flex-col items-center justify-center" style={{ background: 'linear-gradient(135deg, #0a2342 0%, #27bdb5 100%)' }}>
-         <div className="flex flex-col md:flex-row items-center justify-center w-full max-w-6xl mx-auto">
-           {/* Left Circle */}
-           <div className="service-circle flex-shrink-0 flex flex-col items-center justify-center mr-0 md:mr-12 mb-8 md:mb-0">
-             <div className="p-1 rounded-full" style={{ background: theme === 'dark' ? 'linear-gradient(135deg, #0a2342, #1de9b6)' : 'linear-gradient(135deg, #b2dfdb, #4dd0e1)' }}>
-               <div className={`rounded-full w-64 h-64 flex flex-col items-center justify-center shadow-xl ${theme === 'dark' ? 'bg-[#27bdb5]' : 'bg-[#4dd0e1]'}`}>
-                 <div className="text-white text-2xl font-bold mb-2">OUR SERVICES</div>
-                 <div className="text-white text-lg font-semibold">WHAT WE DO</div>
-               </div>
-             </div>
-           </div>
-           {/* Right: Service Cards */}
-           <div className="flex-1 flex flex-col gap-6 w-full">
-             {[0,1,2,3,4].map((i) => (
-               <div
-                 key={i}
-                 className={`service-card flex items-center rounded-xl shadow-lg p-4 border-l-8 transition-all duration-300 ${theme === 'dark' ? 'bg-white border-black' : 'bg-white border-[#27bdb5]'} ${theme === 'dark' ? '' : 'border'}`}
-                 style={{ animationDelay: `${0.2 + i*0.2}s` }}
-               >
-                 <div className={`flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mr-6 ${theme === 'dark' ? 'bg-black text-white' : 'bg-[#27bdb5] text-white'}`}>{i+1}</div>
-               <div>
-                   <div className={`font-bold text-lg mb-1 ${theme === 'dark' ? 'text-[#111211]' : 'text-black'}`}>{[
-                     'AI Chatbots & Assistants',
-                     'Workflow Automation',
-                     'Data Analysis & Forecasting',
-                     'Creative Content Generation',
-                     'Computer Vision Solutions',
-                   ][i]}</div>
-                   <div className={`text-sm ${theme === 'dark' ? 'text-[#204744]' : 'text-gray-700'}`}>{[
-                     'Automate customer support and engagement with intelligent chatbots and virtual assistants.',
-                     'Streamline repetitive tasks and processes to save time and reduce errors.',
-                     'Leverage AI to analyze data, generate insights, and predict future trends for smarter decisions.',
-                     'Generate high-quality content, images, and designs with the power of creative AI tools.',
-                     'Leverage AI-powered image and video analysis for automation, security, and advanced visual insights.',
-                   ][i]}</div>
-             </div>
-               </div>
-             ))}
-           </div>
-         </div>
-       </section>
-      <section className={`w-full py-20 px-4 flex flex-col items-center justify-center ${theme === 'dark' ? 'bg-[#111211]' : 'bg-white'}`}>
-        <div className="w-full max-w-6xl mx-auto">
-                     {/* Top Row */}
-           <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-8 mb-12">
-             {/* Left: Big Metric */}
-             <div className="flex flex-col items-center md:items-start">
-               <div className={`text-6xl md:text-7xl font-extrabold mb-2 typewriter-number ${theme === 'dark' ? 'text-white' : 'text-black'}`}>50+</div>
-               <div className="text-[#27bdb5] text-lg font-semibold typewriter-text">AI Solutions Delivered</div>
-             </div>
-                         {/* Center: Description */}
-             <div className={`flex-1 text-justify text-base md:text-lg max-w-xl mx-auto md:mx-0 ${theme === 'dark' ? 'text-white' : 'text-black'}`}>Empowering businesses and developers with cutting-edge AI tools for automation, analytics, and innovation. Trusted by industry leaders to drive digital transformation and smarter workflows. Our platform supports seamless integration, robust security, and real-time insights for every industry. Experience the future of work with scalable, reliable, and user-friendly AI solutions tailored to your needs.</div>
-            {/* Right: Avatar & Name */}
-            <div className="flex flex-col items-center md:items-end">
-              <img src="https://randomuser.me/api/portraits/men/32.jpg" loading="lazy" alt="Alex Carter" className="w-24 h-24 rounded-full mb-2 border-4 border-[#27bdb5] object-cover" />
-              <div className={`font-bold ${theme === 'dark' ? 'text-white' : 'text-black'}`}>Alex Carter</div>
-              <div className="text-[#bfc1be] text-sm">Founder & Chief AI Officer</div>
+     <section
+  className={`w-full py-16 px-4 flex flex-col md:flex-row items-stretch justify-center gap-8 mx-auto ${
+    theme === 'dark' ? 'bg-[#111211]' : 'bg-white'
+  }`}
+>
+  {/* Left: Image */}
+  <div className="flex-1 max-w-lg pl-4 md:pl-8 flex items-stretch">
+    <img
+      src={robot}
+      alt="AI Robot"
+      className="w-full h-full object-cover rounded-lg shadow-lg"
+    />
+  </div>
+
+  {/* Right: Text Content */}
+  <div className="flex-1 max-w-xl pr-4 md:pr-8 flex flex-col justify-center">
+    <div className="text-[#27bdb5] text-sm font-semibold mb-2 tracking-wider">
+      WHO WE ARE
+    </div>
+    <h2
+      className={`text-3xl md:text-4xl font-extrabold mb-4 ${
+        theme === 'dark' ? 'text-white' : 'text-black'
+      }`}
+    >
+      Empowering the Future with <span className="text-[#1de9b6]">AI Innovation</span>
+    </h2>
+    <p
+      className={`${
+        theme === 'dark' ? 'text-white' : 'text-black'
+      } text-base md:text-lg mb-6 text-justify`}
+    >
+      At the heart of our mission is the belief that artificial intelligence should be
+      understandable, accessible, and impactful. We specialize in bridging the gap between
+      cutting-edge AI technologies and real-world applications — helping individuals and
+      businesses thrive in the era of automation, data, and smart decision-making.
+    </p>
+    <p
+      className={`${
+        theme === 'dark' ? 'text-white' : 'text-black'
+      } text-base md:text-lg mb-6 text-justify`}
+    >
+      From startups to enterprises, we guide our partners in discovering the right AI solutions,
+      integrating them seamlessly, and unlocking their full potential. We are not just a platform —
+      we are your strategic partner in navigating the AI revolution with confidence and clarity.
+    </p>
+    <button
+      onClick={() => handleNavigation('/about-us')}
+      className="bg-[#27bdb5] hover:bg-[#12716c] text-white font-bold rounded-full px-6 py-2 text-base shadow transition-colors border-none outline-none mt-auto"
+    >
+      Learn More About Us
+    </button>
+  </div>
+</section>
+
+<section
+  className="w-full py-20 px-4 transition-colors duration-300"
+  style={{
+    background: theme === 'dark' ? 'linear-gradient(135deg, #0a2342 0%, #27bdb5 100%)#111211' : 'linear-gradient(135deg, #0a2342 0%, #27bdb5 100%)',
+  }}
+>
+  <div className="max-w-6xl mx-auto">
+    <h2
+      className={`text-3xl md:text-4xl font-extrabold text-center mb-12 ${
+        theme === 'dark' ? 'text-white' : 'text-[#fff]'
+      }`}
+    >
+      OUR SERVICE
+    </h2>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        // Circle colors based on index (adjust as you want)
+        const circleBgColors = [
+          '#212121', // dark navy blue
+          '#212121',
+          '#212121',
+          '#212121', // turquoise
+          '#212121', // light blue
+          '#212121', // dark gray
+        ];
+        const circleTextColors = [
+          '#fff',
+          '#fff',
+          '#fff',
+          '#fff',
+          '#fff',
+          '#fff',
+        ];
+
+        return (
+          <div key={i} className="flex items-start">
+            {/* Circle */}
+            <div
+              className="flex items-center justify-center rounded-full mr-4"
+              style={{
+                backgroundColor: circleBgColors[i],
+                color: circleTextColors[i],
+                width: '56px',
+                height: '56px',
+                fontWeight: '700',
+                fontSize: '1.25rem', // text-xl
+                minWidth: '56px', // ensures consistent width
+                minHeight: '56px', // ensures consistent height
+                lineHeight: '56px', // center the text vertically
+                textAlign: 'center',
+                userSelect: 'none',
+              }}
+            >
+              {i < 9 ? `0${i + 1}` : i + 1}
+            </div>
+
+            {/* Text */}
+            <div>
+              <div
+                className={`text-lg font-bold mb-1 ${
+                  theme === 'dark' ? 'text-white' : 'text-[#fff]'
+                }`}
+              >
+                {[
+                  'AI Chatbots & Assistants',
+                  'Workflow Automation',
+                  'Data Analysis & Forecasting',
+                  'Creative Content Generation',
+                  'Computer Vision Solutions',
+                  'Custom AI Integrations',
+                ][i]}
+              </div>
+              <p
+                className={`text-sm ${
+                  theme === 'dark' ? 'text-[#b2dfdb]' : 'text-[#b2dfdb]'
+                }`}
+              >
+                {[
+                  'Automate customer support and engagement with intelligent chatbots and virtual assistants.',
+                  'Streamline repetitive tasks and processes to save time and reduce errors.',
+                  'Leverage AI to analyze data, generate insights, and predict future trends for smarter decisions.',
+                  'Generate high-quality content, images, and designs with the power of creative AI tools.',
+                  'Leverage AI-powered image and video analysis for automation, security, and advanced visual insights.',
+                  'Tailored AI deployments built around your specific workflows, data, and business needs.',
+                ][i]}
+              </p>
             </div>
           </div>
-          <div className={`border-t w-full mb-10 ${theme === 'dark' ? 'border-[#204744]' : 'border-gray-300'}`} />
-          {/* Bottom Row: Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 w-full">
-            {/* Card 1 */}
-            <div className="rounded-xl shadow-lg flex flex-col items-center justify-center py-8 px-4 transition-transform duration-300 hover:-translate-y-2 group" style={{ background: 'linear-gradient(135deg, #181a19 60%, #27bdb5 100%)' }}>
-              <div className="text-[#27bdb5] text-3xl font-extrabold mb-2 relative">10K+
-                <span className="block h-1 w-24 mx-auto mt-2 rounded-full bg-[#27bdb5] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+
+
+     <section
+      className="w-full py-16 px-4 transition-colors duration-300"
+      style={{
+        background:
+          theme === 'dark'
+            ? '#111211'
+            : '#fff',
+      }}
+    >
+      <div className="max-w-6xl mx-auto text-center">
+        <h2
+          className={`text-3xl md:text-4xl font-extrabold mb-2 ${
+            theme === 'dark' ? 'text-white' : 'text-black'
+          }`}
+        >
+          Trusted Partners
+        </h2>
+        <p
+          className={`mb-8 text-lg ${
+            theme === 'dark' ? 'text-gray-300' : 'text-[#000]'
+          }`}
+        >
+          We proudly collaborate with industry leaders to bring you the best.
+        </p>
+
+        {/* Scrolling container */}
+        <div className="overflow-hidden relative">
+          <div
+            className="flex space-x-8 animate-marquee"
+            style={{ width: 'max-content' }}
+          >
+            {/* Repeat logos twice for seamless scrolling */}
+            {[...logos, ...logos].map((logo, idx) => (
+              <div
+                key={idx}
+                className="flex-shrink-0 bg-white rounded-lg shadow-md p-4 flex items-center justify-center"
+                style={{ width: 140, height: 80 }}
+              >
+                <img
+                  src={logo}
+                  alt={`Partner ${idx + 1}`}
+                  className="max-h-full max-w-full object-contain"
+                  loading="lazy"
+                />
               </div>
-              <div className="text-base font-medium text-white">Active Users</div>
-            </div>
-            {/* Card 2 */}
-            <div className="rounded-xl shadow-lg flex flex-col items-center justify-center py-8 px-4 transition-transform duration-300 hover:-translate-y-2 group" style={{ background: 'linear-gradient(135deg, #181a19 60%, #1de9b6 100%)' }}>
-              <div className="text-[#1de9b6] text-3xl font-extrabold mb-2 relative">250+
-                <span className="block h-1 w-24 mx-auto mt-2 rounded-full bg-[#1de9b6] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-              </div>
-              <div className="text-base font-medium text-white">Enterprise Clients</div>
-            </div>
-            {/* Card 3 */}
-            <div className="rounded-xl shadow-lg flex flex-col items-center justify-center py-8 px-4 transition-transform duration-300 hover:-translate-y-2 group" style={{ background: 'linear-gradient(135deg, #181a19 60%, #27bdb5 100%)' }}>
-              <div className="text-[#27bdb5] text-3xl font-extrabold mb-2">99.9%</div>
-              <span className="block h-1 w-16 mx-auto mb-2 rounded-full bg-[#27bdb5] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-              <div className="text-base font-medium text-white">Uptime Guarantee</div>
-            </div>
-            {/* Card 4 */}
-            <div className="rounded-xl shadow-lg flex flex-col items-center justify-center py-8 px-4 transition-transform duration-300 hover:-translate-y-2 group" style={{ background: 'linear-gradient(135deg, #181a19 60%, #1de9b6 100%)' }}>
-              <div className="text-[#1de9b6] text-3xl font-extrabold mb-2">50+</div>
-              <span className="block h-1 w-16 mx-auto mb-2 rounded-full bg-[#1de9b6] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-              <div className="text-base font-medium text-white">AI Integrations</div>
-            </div>
+            ))}
           </div>
         </div>
-      </section>
+      </div>
+
+      {/* Tailwind CSS custom animation */}
+      <style jsx>{`
+        @keyframes marquee {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        .animate-marquee {
+          animation: marquee 30s linear infinite;
+        }
+      `}</style>
+    </section>
+
+
+
       <section className="w-full py-20 px-4" style={{ background: 'linear-gradient(135deg, #0a2342 0%, #27bdb5 100%)' }}>
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-12 text-white">What Our Users Say</h2>
@@ -344,309 +445,66 @@ export default function HomePage() {
         </div>
       </section>
       {/* CTA Section */}
-      <section className={`w-full py-24 px-4 ${theme === 'dark' ? 'bg-[#111211]' : 'bg-white'}`}>
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-stretch">
-          {/* Left: Text Content */}
-          <div className="flex-1 flex flex-col items-start text-left justify-center mb-8 md:mb-0 md:pr-12 h-full">
-            <h2 className={`text-4xl md:text-5xl font-extrabold mb-6 leading-tight ${theme === 'dark' ? 'text-white' : 'text-black'}`}>
-              Workflow with AI Tools<br />
-             
-            </h2>
-            <p className={`text-lg mb-10 ${theme === 'dark' ? 'text-[#bfc1be]' : 'text-[#222]'}`}>
-              <div className="text-justify">
-                Explore a curated collection of powerful AI tools designed to boost productivity, automate tasks, and unlock new possibilities for your business or personal projects.an enterprise seeking digital transformation, or a developer building the next big thing, our comprehensive suite of AI tools empowers you to work smarter, not harder. Discover machine learning models that predict trends. Start your AI journey today and stay ahead in the digital era with tools that adapt, learn, and grow with your needs.
-              </div>
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button 
-                onClick={() => handleNavigation('/services')}
-                className="bg-[#27bdb5] hover:bg-[#12716c] text-white font-bold rounded-lg px-8 py-3 text-base shadow transition-colors border-none outline-none"
-              >
-                Explore Tools
-              </button>
-              <button 
-                onClick={() => handleNavigation('/about-us')}
-                className="bg-transparent border border-[#27bdb5] text-[#27bdb5] hover:bg-[#27bdb5] hover:text-white font-bold rounded-lg px-8 py-3 text-base shadow transition-colors"
-              >
-                Know More &rarr;
-              </button>
-            </div>
-          </div>
+      <section
+  className={`w-full px-4 py-20 md:py-28 transition-colors duration-300 ${
+    theme === 'dark' ? 'bg-[#111211]' : 'bg-white'
+  }`}
+>
+  <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+    
+    {/* Left Content */}
+    <div>
+      <h2
+        className={`text-4xl md:text-5xl font-extrabold mb-6 leading-tight ${
+          theme === 'dark' ? 'text-white' : 'text-black'
+        }`}
+      >
+        Empower Your Workflow <br /> with Intelligent AI
+      </h2>
+
+      <p
+        className={`text-lg leading-relaxed mb-10 text-justify ${
+          theme === 'dark' ? 'text-[#bfc1be]' : 'text-[#333]'
+        }`}
+      >
+        From automation to analytics, explore AI tools designed to revolutionize how you work.
+        Discover curated solutions tailored for creators, teams, and enterprises—built to adapt,
+        learn, and scale with your needs. Enhance productivity, optimize decisions, and stay ahead
+        with smart technology that evolves with you.
+      </p>
+
+      <div className="flex flex-col sm:flex-row gap-4">
+        <button
+          onClick={() => handleNavigation('/services')}
+          className="bg-[#27bdb5] hover:bg-[#12716c] text-white font-bold rounded-lg px-8 py-3 text-base shadow transition-colors"
+        >
+          Explore Tools
+        </button>
+        <button
+          onClick={() => handleNavigation('/about-us')}
+          className="bg-transparent border border-[#27bdb5] text-[#27bdb5] hover:bg-[#27bdb5] hover:text-white font-bold rounded-lg px-8 py-3 text-base shadow transition-colors"
+        >
+          Learn More &rarr;
+        </button>
+      </div>
+    </div>
+
+    {/* Right Image */}
+    <div className="w-full h-full">
+      <div className="w-full h-full rounded-lg overflow-hidden">
+        <img
+          loading="lazy"
+          src={ctaHome}
+          alt="AI Workflow"
+          className="w-full h-full object-cover rounded-lg"
+          style={{ filter: 'brightness(1.2)' }}
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
           
-          {/* Right: Image */}
-          <div className="flex-1 w-full h-full">
-            <img 
-              loading="lazy"
-              src={ctaHome} 
-              alt="CTA Home" 
-              className="w-full h-full object-cover rounded-lg"
-              style={{ filter: 'brightness(1.3)' }}
-            />
-          </div>
-        </div>
-      </section>
-             <style>
-         {`
-           @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600");
-           
-           :root {
-             --bar-scale-y: 0;
-             --sparkle-color: rgb(253 244 215 / 40%);
-           }
-           
-           @keyframes pop-word {
-             to {
-               transform: rotateX(0);
-             }
-           }
-           
-           @keyframes show {
-             to {
-               opacity: 1;
-             }
-           }
-           
-           @keyframes bar-scale {
-             to {
-               transform: scaleY(1);
-             }
-           }
-           
-           @keyframes sparkle {
-             0% {
-               transform: scale(0);
-             }
-             60% {
-               transform: scale(1) translate(4px, 1px) rotate(8deg);
-             }
-             100% {
-               transform: scale(0) translate(4px, 1px) rotate(8deg);
-             }
-           }
-           
-           @keyframes shimmer {
-             to {
-               text-shadow: 0 0 8px #27bdb5;
-             }
-           }
-           
-           .animated-title {
-             font-family: "Playfair Display", Vidaloka, serif;
-             perspective: 500px;
-             line-height: 0.85;
-           }
-           
-           .word {
-             display: block;
-             animation: show 0.01s forwards, pop-word 1.5s forwards;
-             animation-timing-function: cubic-bezier(0.14, 1.23, 0.33, 1.16);
-             opacity: 0;
-             transform: rotateX(120deg);
-             transform-origin: 50% 100%;
-             color: white;
-           }
-           
-           .word:nth-of-type(3) {
-             padding: 0 0.5rem;
-             animation-delay: 1.5s;
-             color: #1de9b6;
-           }
-           
-           .superscript {
-             position: relative;
-             animation-delay: 3.6s;
-             animation-duration: 0.25s;
-             animation-name: shimmer;
-             vertical-align: text-top;
-           }
-           
-           /* bars */
-           .superscript::before {
-             --bar-width: 25%;
-             position: absolute;
-             top: 37%;
-             left: 47%;
-             width: 14%;
-             height: 48%;
-             animation: bar-scale 0.25s linear 3s 1 forwards;
-             background: linear-gradient(
-               to right,
-               white var(--bar-width),
-               transparent var(--bar-width) calc(100% - var(--bar-width)),
-               white calc(100% - var(--bar-width))
-             );
-             content: "";
-             transform: scaleY(var(--bar-scale-y));
-           }
-           
-           /* sparkle */
-           .superscript::after {
-             --size: 10rem;
-             position: absolute;
-             top: -5%;
-             left: -85%;
-             width: var(--size);
-             height: var(--size);
-             animation: sparkle 0.4s linear 3.5s 1 forwards;
-             background: radial-gradient(
-                 circle at center,
-                 rgb(252 249 241 / 94%) 0% 7%,
-                 transparent 7% 100%
-               ),
-               conic-gradient(
-                 transparent 0deg 18deg,
-                 var(--sparkle-color) 18deg,
-                 transparent 20deg 40deg,
-                 var(--sparkle-color) 40deg,
-                 transparent 43deg 87deg,
-                 var(--sparkle-color) 87deg,
-                 transparent 95deg 175deg,
-                 var(--sparkle-color) 175deg,
-                 transparent 178deg 220deg,
-                 var(--sparkle-color) 220deg,
-                 transparent 222deg 270deg,
-                 var(--sparkle-color) 270deg,
-                 transparent 275deg 300deg,
-                 var(--sparkle-color) 300deg,
-                 transparent 303deg 360deg
-               );
-             border-radius: 50%;
-             clip-path: polygon(
-               50% 0,
-               59.13% 26.64%,
-               85.13% -2.35%,
-               100% 50%,
-               50% 100%,
-               0 50%,
-               31.39% 34.86%
-             );
-             content: "";
-             filter: blur(1px);
-             transform: scale(0);
-           }
-           
-           .group:hover .flip-inner {
-             transform: rotateY(180deg) !important;
-           }
-           
-           @keyframes wipeInFromLeft {
-             from {
-               clip-path: inset(0 100% 0 0);
-               opacity: 0;
-               transform: translateX(-20px);
-             }
-             to {
-               clip-path: inset(0 0 0 0);
-               opacity: 1;
-               transform: translateX(0);
-             }
-           }
-           
-           .wipe-card {
-             animation: wipeInFromLeft 1.2s ease-out forwards;
-             opacity: 0;
-           }
-           
-           .wipe-card:nth-child(1) { animation-delay: 0.2s; }
-           .wipe-card:nth-child(2) { animation-delay: 0.4s; }
-           .wipe-card:nth-child(3) { animation-delay: 0.6s; }
-           .wipe-card:nth-child(4) { animation-delay: 0.8s; }
-           
-           /* Service Section Animations */
-           @keyframes slideInFromLeft {
-             from {
-               opacity: 0;
-               transform: translateX(-100px) scale(0.8);
-             }
-             to {
-               opacity: 1;
-               transform: translateX(0) scale(1);
-             }
-           }
-           
-           @keyframes slideInFromRight {
-             from {
-               opacity: 0;
-               transform: translateX(100px) scale(0.8);
-             }
-             to {
-               opacity: 1;
-               transform: translateX(0) scale(1);
-             }
-           }
-           
-           @keyframes fadeInUp {
-             from {
-               opacity: 0;
-               transform: translateY(30px);
-             }
-             to {
-               opacity: 1;
-               transform: translateY(0);
-             }
-           }
-           
-           .service-circle {
-             animation: slideInFromLeft 1s ease-out forwards;
-             opacity: 0;
-           }
-           
-           .service-card {
-             animation: fadeInUp 0.8s ease-out forwards;
-             opacity: 0;
-             transform: translateY(0);
-           }
-           
-           .service-card:hover {
-             transform: translateY(-12px) scale(1.05) !important;
-             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
-           }
-           
-           /* Typewriter Effect */
-           @keyframes typewriter {
-             from {
-               width: 0;
-             }
-             to {
-               width: 100%;
-             }
-           }
-           
-           @keyframes blink {
-             0%, 50% {
-               border-color: transparent;
-             }
-             51%, 100% {
-               border-color: #27bdb5;
-             }
-           }
-           
-           .typewriter-number {
-             overflow: hidden;
-             white-space: nowrap;
-             animation: typewriter 2s steps(3) 0.5s forwards;
-             width: 0;
-           }
-           
-           .typewriter-text {
-             overflow: hidden;
-             white-space: nowrap;
-             animation: typewriter 3s steps(20) 2.5s forwards;
-             width: 0;
-           }
-           
-           @media screen and (max-width: 600px) {
-             .animated-title {
-               font-size: 2rem;
-             }
-             
-             /* sparkle */
-             .superscript::after {
-               --size: 6rem;
-             }
-           }
-         `}
-       </style>
     </>
   );
 } 

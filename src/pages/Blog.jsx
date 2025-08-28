@@ -281,76 +281,58 @@ const aiMythFactPoints = {
   ]
 };
 
-const AIMythsBusted = () => (
-  <section className="py-16 px-4"
-  style={{ background: 'linear-gradient(90deg, #B2DFDF 0%, #56BFC3 20%, #00989C 40%, #00797B 60%, #005F60 80%, #004F51 100%)' }}>
-    <motion.h2 
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className="text-4xl font-bold text-center mb-8 text-[#fff]"
-    >
-      Myth vs Fact
-    </motion.h2>
-    <div className="flex flex-col md:flex-row max-w-7xl mx-auto h-full gap-20 items-center">
-      {/* Left: AI Image */}
-      <motion.div 
-        initial={{ opacity: 0, x: -30 }}
-        whileInView={{ opacity: 1, x: 0 }}
+const AIMythsBusted = () => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  return (
+    <section className={`py-16 px-4 ${isDark ? 'bg-[#181818]' : 'bg-gray-100'}`}>
+      <motion.h2 
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="w-full md:w-1/2 flex justify-center items-center mb-8 md:mb-0 min-h-[550px]"
+        className={`text-4xl font-extrabold text-center mb-12 tracking-tight ${isDark ? 'text-[#179b8e]' : 'text-[#179b8e]'}`}
       >
-        <img src={aiImg} loading="lazy" alt="AI" className="w-full max-w-xl h-auto object-contain" />
-      </motion.div>
-      {/* Right: Myths and Facts */}
-      <motion.div 
-        initial={{ opacity: 0, x: 30 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6 }}
-        className="w-full md:w-1/2 flex flex-col gap-8"
-      >
+        Myths & Facts
+      </motion.h2>
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+        {/* Myths Column */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+          className={`${isDark ? 'bg-[#232323]' : 'bg-white'} rounded-2xl p-8 shadow-lg`}
         >
-          <h3 className="text-2xl font-bold text-[#19e6f7] mb-4">MYTHS</h3>
-          <ul className="text-[#fff] text-lg font-semibold list-disc list-inside space-y-2 text-left">
+          <h3 className={`text-2xl font-bold mb-6 ${isDark ? 'text-[#FF4C4C]' : 'text-[#e53935]'}`}>Myths</h3>
+          <ul className="space-y-6">
             {aiMythFactPoints.myths.map((myth, idx) => (
-              <motion.li 
-                key={idx}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 + idx * 0.1, duration: 0.5 }}
-              >
-                {myth}
-              </motion.li>
+              <li key={idx} className="flex items-start">
+                <span className={`font-bold mr-2 ${isDark ? 'text-[#FF4C4C]' : 'text-[#e53935]'}`}>Myth:</span>
+                <span className={`${isDark ? 'text-white' : 'text-black'} text-lg`}>{myth}</span>
+              </li>
             ))}
           </ul>
         </motion.div>
+        {/* Facts Column */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+          className={`${isDark ? 'bg-[#232323]' : 'bg-white'} rounded-2xl p-8 shadow-lg`}
         >
-          <h3 className="text-2xl font-bold text-[#19e6f7] mb-4">FACTS</h3>
-          <ul className="text-[#fff] text-lg font-semibold list-disc list-inside space-y-2 text-left">
+          <h3 className={`text-2xl font-bold mb-6 ${isDark ? 'text-[#19e6f7]' : 'text-[#179b8e]'}`}>Facts</h3>
+          <ul className="space-y-6">
             {aiMythFactPoints.facts.map((fact, idx) => (
-              <motion.li 
-                key={idx}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.5 + idx * 0.1, duration: 0.5 }}
-              >
-                {fact}
-              </motion.li>
+              <li key={idx} className="flex items-start">
+                <span className={`font-bold mr-2 ${isDark ? 'text-[#19e6f7]' : 'text-[#179b8e]'}`}>Fact:</span>
+                <span className={`${isDark ? 'text-white' : 'text-black'} text-lg`}>{fact}</span>
+              </li>
             ))}
           </ul>
         </motion.div>
-      </motion.div>
-    </div>
-  </section>
-);
+      </div>
+    </section>
+  );
+}
 
 // ============================================================================
 // TOOL COMPARISON TABLE COMPONENT

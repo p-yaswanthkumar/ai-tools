@@ -361,17 +361,16 @@ const SecondHome = () => {
  
 
   return (
-    <div className={`${theme === "dark" ? "bg-[#121212] text-white" : "bg-gray-50 text-black"}`}>
+    <div className={`${theme === "dark" ? "bg-[#121212] text-white" : "bg-[#121212]  text-black"}`}>
       {/* 1. Hero/Intro Section */}
-      <section
-        className={`${theme === "dark" ? "relative text-white py-12 shadow-2xl overflow-hidden w-full px-4 md:px-8 lg:px-16 bg-[#121212] min-h-[670px] flex items-center justify-center" : "relative text-black py-12 shadow-2xl overflow-hidden w-full px-4 md:px-8 lg:px-16 bg-gray-100 min-h-[750px] flex items-center justify-center"}`}
-        style={{
-          backgroundImage: `url(${heroVideo})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-          filter: 'brightness(1.50)',
-        }}
+     <section
+  className="relative text-white py-12 shadow-2xl overflow-hidden w-full px-4 md:px-8 lg:px-16 min-h-[700px] flex items-center justify-center bg-[#121212]"
+  style={{
+    backgroundImage: `url(${heroVideo})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  }}
       >
         <video
           autoPlay
@@ -382,7 +381,7 @@ const SecondHome = () => {
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
-        <div className={`absolute inset-0 ${theme === 'dark' ? 'bg-black bg-opacity-60' : ''}`}></div>
+        <div className={`absolute inset-0 ${theme === 'dark' ? 'bg-black bg-opacity-60' : 'bg-black bg-opacity-60'}`}></div>
         <div className="relative z-10 max-w-3xl px-4 py-8 flex flex-col items-center justify-center text-center mx-auto" style={{textShadow: theme === 'dark' ? '0 2px 16px #000, 0 1px 2px #000' : 'none'}}>
           <span className="uppercase text-sm font-semibold tracking-widest text-[#19e6f7] mb-6">AI Solutions</span>
           <h1 className="text-5xl md:text-6xl font-extrabold mb-6 leading-tight whitespace-nowrap text-white">Revolutionize Your Workflow with <span style={{color: '#19e6f7'}}>AI</span></h1>
@@ -628,6 +627,8 @@ const SecondHome = () => {
         </div>
       </section>
 
+
+      
 
   
       <section className="py-20 px-4 min-h-[300px] flex items-center justify-center" style={{background: 'linear-gradient(35deg,rgb(43, 144, 112) 0%,rgb(46, 136, 199) 100%)', position: 'relative'}}>
